@@ -1,25 +1,26 @@
-import os
-from google import genai
 
-# 1. Connect to Gemini using the secret stored in GitHub
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+import time
+import random
+from google.genai import errors
 
-# 2. Ask Gemini to generate an HTML report
-prompt = """
-Create a clean, modern single-page HTML report summarizing 3 major trends in renewable energy.
-Use clean inline CSS styling so it looks good on desktop and mobile. Return ONLY valid HTML.
-"""
+max_retries = 5
 
-response = client.models.generate_content(
-    model="gemini-3.8-flash",
-    contents=prompt,
-)
+for attempt in range(max_retries):
+    try:
+        response = client.models.generate_content(
+            model="YOUR_EXISTING_MODEL_NAME",
+            contents="YOUR_EXISTING_PROMPT"
+        )
+        print("Gemini API successful!")
+        break
 
-# 3. Clean up markdown code fences if Gemini includes them
-html_content = response.text.replace("```html", "").replace("```", "").strip()
-
-# 4. Save the output to index.html
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Report generated successfully.")
+    except errors.ServerError as e:
+        if e.code == 503 and attempt < max_retries - 1:
+            wait_time = (2 ** attempt) + random.uniform(0, 1)
+            print(
+                f"Gemini server busy. "
+                f"Retrying in {wait_time:.1f} seconds..."
+            )
+            time.sleep(wait_time)
+        else:
+            raise
