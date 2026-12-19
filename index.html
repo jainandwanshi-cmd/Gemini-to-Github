@@ -1,348 +1,323 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Renewable Energy Trends Report</title>
-    <style>
-        :root {
-            --bg-page: #f8fafc;
-            --bg-card: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-muted: #64748b;
-            --accent-green: #059669;
-            --accent-green-light: #ecfdf5;
-            --accent-blue: #0284c7;
-            --accent-blue-light: #f0f9ff;
-            --accent-amber: #d97706;
-            --accent-amber-light: #fffbeb;
-            --border-color: #e2e8f0;
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-            --radius-md: 12px;
-            --radius-lg: 16px;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renewable Energy Outlook: 3 Defining Trends</title>
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --primary: #059669;
+      --primary-light: #ecfdf5;
+      --accent: #0284c7;
+      --accent-light: #f0f9ff;
+      --border: #e2e8f0;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-primary);
-            line-height: 1.6;
-            padding: 2.5rem 1rem;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 16px;
+    }
 
-        .container {
-            max-width: 1040px;
-            margin: 0 auto;
-        }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
 
-        /* Header */
-        header {
-            margin-bottom: 2.5rem;
-        }
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
 
-        .meta-tag {
-            display: inline-block;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--accent-green);
-            background-color: var(--accent-green-light);
-            padding: 0.35rem 0.75rem;
-            border-radius: 9999px;
-            margin-bottom: 1rem;
-        }
+    .badge-report {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-radius: 9999px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(5, 150, 105, 0.2);
+    }
 
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.025em;
-            color: var(--text-primary);
-            margin-bottom: 0.75rem;
-        }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
 
-        .subtitle {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            max-width: 720px;
-        }
+    .lead {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
 
-        /* Metric Highlights */
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.25rem;
-            margin-bottom: 2.5rem;
-        }
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
 
-        .metric-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            box-shadow: var(--shadow-sm);
-        }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
 
-        .metric-value {
-            font-size: 1.875rem;
-            font-weight: 800;
-            color: var(--text-primary);
-            margin-bottom: 0.25rem;
-        }
+    .metric-value {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
 
-        .metric-label {
-            font-size: 0.8125rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-weight: 600;
-        }
+    .metric-value.emerald { color: var(--primary); }
+    .metric-value.sky { color: var(--accent); }
 
-        /* Trend Cards */
-        .trends-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 1.75rem;
-            margin-bottom: 2.5rem;
-        }
+    .metric-label {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
 
-        .trend-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            box-shadow: var(--shadow-md);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+    .trends-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
 
-        .trend-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.05);
-        }
+    .trend-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 28px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
 
-        .trend-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
+    .trend-card:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+    }
 
-        .trend-title-group {
-            display: flex;
-            align-items: center;
-            gap: 0.875rem;
-        }
+    .trend-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      background-color: var(--primary-light);
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+    }
 
-        .trend-number {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 2.25rem;
-            height: 2.25rem;
-            font-size: 0.95rem;
-            font-weight: 700;
-            border-radius: 8px;
-            background-color: var(--bg-page);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-        }
+    .trend-content h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
 
-        h2 {
-            font-size: 1.375rem;
-            font-weight: 700;
-            letter-spacing: -0.015em;
-        }
+    .trend-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
 
-        .pill {
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-        }
+    .tag-solar { background-color: #fef3c7; color: #b45309; }
+    .tag-storage { background-color: #e0f2fe; color: #0369a1; }
+    .tag-wind { background-color: #ede9fe; color: #6d28d9; }
 
-        .pill-green {
-            background-color: var(--accent-green-light);
-            color: var(--accent-green);
-        }
+    .trend-desc {
+      color: #334155;
+      font-size: 0.975rem;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
 
-        .pill-blue {
-            background-color: var(--accent-blue-light);
-            color: var(--accent-blue);
-        }
+    .trend-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
 
-        .pill-amber {
-            background-color: var(--accent-amber-light);
-            color: var(--accent-amber);
-        }
+    .trend-meta-item strong {
+      color: var(--text-main);
+    }
 
-        .trend-description {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            line-height: 1.65;
-            margin-bottom: 1.25rem;
-        }
+    .takeaways-section {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-bottom: 40px;
+    }
 
-        .trend-bullets {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 0.75rem 1.5rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid var(--border-color);
-        }
+    .takeaways-section h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
 
-        .trend-bullets li {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: baseline;
-            gap: 0.5rem;
-        }
+    .takeaways-section p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
 
-        .trend-bullets li::before {
-            content: "•";
-            color: var(--accent-green);
-            font-weight: bold;
-            font-size: 1.2rem;
-            line-height: 0;
-            position: relative;
-            top: 2px;
-        }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding-top: 1rem;
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border-color);
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 640px) {
-            body {
-                padding: 1.5rem 1rem;
-            }
-
-            h1 {
-                font-size: 1.875rem;
-            }
-
-            .trend-card {
-                padding: 1.25rem;
-            }
-
-            .trend-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-    </style>
+    @media (max-width: 680px) {
+      body {
+        padding: 20px 12px;
+      }
+      .trend-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 24px;
+      }
+      .trend-number {
+        width: 48px;
+        height: 48px;
+        font-size: 1.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header>
-            <span class="meta-tag">Industry Intelligence Report • 2025</span>
-            <h1>3 Crucial Trends Driving the Clean Energy Transition</h1>
-            <p class="subtitle">An executive overview of the pivotal technological breakthroughs, grid dynamics, and scaling strategies transforming the global energy landscape.</p>
-        </header>
+  <div class="container">
+    <header>
+      <span class="badge-report">Strategic Market Brief</span>
+      <h1>3 Defining Trends in Renewable Energy</h1>
+      <p class="lead">Accelerating technological maturation, lower levelized costs, and grid orchestration are reshaping the global decarbonization pathway.</p>
+    </header>
 
-        <!-- KPI Metrics -->
-        <section class="metrics-grid">
-            <div class="metric-card">
-                <div class="metric-value">$1.9T</div>
-                <div class="metric-label">Global Clean Energy CapEx</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-value">33.9%</div>
-                <div class="metric-label">Tandem PV Lab Efficiency</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-value">100+ hrs</div>
-                <div class="metric-label">LDES Target Duration</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-value">18 MW</div>
-                <div class="metric-label">Next-Gen Turbine Rating</div>
-            </div>
-        </section>
+    <section class="metrics-bar" aria-label="Global Energy Milestones">
+      <div class="metric-card">
+        <div class="metric-value emerald">507 GW</div>
+        <div class="metric-label">New Renewable Capacity Added Globally (Annual Peak)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value sky">85%</div>
+        <div class="metric-label">Share of Solar & Wind in New Power Generation Additions</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">$1.8T</div>
+        <div class="metric-label">Global Capital Deployed Toward Clean Energy Tech</div>
+      </div>
+    </section>
 
-        <!-- Main Trends -->
-        <main class="trends-wrapper">
-            <!-- Trend 1 -->
-            <article class="trend-card">
-                <div class="trend-header">
-                    <div class="trend-title-group">
-                        <span class="trend-number">01</span>
-                        <h2>Perovskite-Silicon Tandem Photovoltaics</h2>
-                    </div>
-                    <span class="pill pill-green">Hardware Breakthrough</span>
-                </div>
-                <p class="trend-description">
-                    Traditional silicon solar cells are rapidly approaching their theoretical conversion limit (~29%). Tandem cells layer metal-halide perovskites atop standard silicon substrates to capture complementary spectra of sunlight, driving commercial module efficiencies past 30% without radically altering downstream installation infrastructure.
-                </p>
-                <ul class="trend-bullets">
-                    <li><strong>Cost Reductions:</strong> Potential to cut land and balance-of-system (BOS) costs by 15-20%.</li>
-                    <li><strong>Commercial Horizon:</strong> Pilot production lines scaled across Europe and Asia with 2026 delivery targets.</li>
-                    <li><strong>Durability Progress:</strong> Encapsulation innovations have extended field operational lifespans beyond 20 years.</li>
-                </ul>
-            </article>
+    <main class="trends-grid">
+      <!-- Trend 1 -->
+      <article class="trend-card">
+        <div class="trend-number">01</div>
+        <div class="trend-content">
+          <span class="trend-tag tag-solar">Photovoltaics & Materials</span>
+          <h2>Tandem Solar Cells Breaching Theoretical Silicon Limits</h2>
+          <p class="trend-desc">
+            Standard single-junction silicon cells are rapidly approaching their practical ceiling of ~29% conversion efficiency. The commercial frontier has shifted to perovskite-silicon tandem cells, designed to absorb complementary wavelengths of the solar spectrum. Coupled with bifacial tracking racks, commercial-grade modules are delivering 25%–30% more energy yield per square meter, decisively reducing balance-of-system land and capital expenditures.
+          </p>
+          <div class="trend-meta">
+            <span class="trend-meta-item">Key Catalyst: <strong>Perovskite-on-Silicon integration</strong></span>
+            <span class="trend-meta-item">Commercial Window: <strong>2025–2028 scale-up</strong></span>
+          </div>
+        </div>
+      </article>
 
-            <!-- Trend 2 -->
-            <article class="trend-card">
-                <div class="trend-header">
-                    <div class="trend-title-group">
-                        <span class="trend-number">02</span>
-                        <h2>Long-Duration Energy Storage (LDES)</h2>
-                    </div>
-                    <span class="pill pill-blue">Grid Stability</span>
-                </div>
-                <p class="trend-description">
-                    While 2-to-4-hour lithium-ion batteries dominate peak shaving, deep decarbonization requires multi-day and seasonal resilience. Utilities are shifting capital toward iron-flow batteries, thermal storage, and compressed gas solutions to stabilize power grids against dark doldrums (Dunkelflaute) and extreme climate events.
-                </p>
-                <ul class="trend-bullets">
-                    <li><strong>Chemistry Shifts:</strong> Non-lithium chemistries utilize earth-abundant materials (iron, sodium, air).</li>
-                    <li><strong>Levelized Cost:</strong> Targeting sub-$0.05/kWh levelized cost of storage (LCOS) for 10-100+ hour discharge cycles.</li>
-                    <li><strong>Gas Replacement:</strong> System operators using LDES to phase out natural gas peaking plants entirely.</li>
-                </ul>
-            </article>
+      <!-- Trend 2 -->
+      <article class="trend-card">
+        <div class="trend-number">02</div>
+        <div class="trend-content">
+          <span class="trend-tag tag-storage">Grid Infrastructure</span>
+          <h2>Long-Duration Storage Moving Beyond 4-Hour Chemistries</h2>
+          <p class="trend-desc">
+            While short-duration lithium-ion (LFP) remains ubiquitous for ancillary services, grids require multi-day elasticity to manage renewable intermittency. Utilities are actively contracting Long-Duration Energy Storage (LDES), including sodium-ion, iron-flow systems, and thermal storage. These non-rare-earth architectures allow 10 to 24-hour discharge profiles, ensuring stable baseload replacement without natural gas peakers.
+          </p>
+          <div class="trend-meta">
+            <span class="trend-meta-item">Key Catalyst: <strong>Sodium-ion & Redox Flow economics</strong></span>
+            <span class="trend-meta-item">Target Application: <strong>Multi-day firming & resilience</strong></span>
+          </div>
+        </div>
+      </article>
 
-            <!-- Trend 3 -->
-            <article class="trend-card">
-                <div class="trend-header">
-                    <div class="trend-title-group">
-                        <span class="trend-number">03</span>
-                        <h2>Floating Offshore Wind & Gigawatt Super-Turbines</h2>
-                    </div>
-                    <span class="pill pill-amber">Infrastructure Scale</span>
-                </div>
-                <p class="trend-description">
-                    Nearly 80% of global offshore wind potential lies in waters deeper than 60 meters, where fixed-bottom turbines cannot be anchored economically. The deployment of semi-submersible floating platforms, coupled with modular 15MW to 18MW turbines, is unlocking immense deep-water wind reserves along oceanic coasts.
-                </p>
-                <ul class="trend-bullets">
-                    <li><strong>Capacity Factors:</strong> Floating deep-water installations achieve capacity factors above 50-55%.</li>
-                    <li><strong>Industrial Standardization:</strong> Move toward modular platform fabrication using localized shipyards.</li>
-                    <li><strong>Direct Coupling:</strong> Co-locating offshore wind farms with subsea green hydrogen production arrays.</li>
-                </ul>
-            </article>
-        </main>
+      <!-- Trend 3 -->
+      <article class="trend-card">
+        <div class="trend-number">03</div>
+        <div class="trend-content">
+          <span class="trend-tag tag-wind">Offshore Infrastructure</span>
+          <h2>Deep-Water Floating Turbines and Megawatt Scaling</h2>
+          <p class="trend-desc">
+            Fixed-bottom offshore installations are limited to coastal depths under 60 meters. Floating foundation platforms (semi-submersible and spar-buoy) are unlocking previously inaccessible deep-water regions characterized by stronger, continuous winds. Simultaneously, next-generation 15MW to 18MW turbines reduce the total foundation count and maintenance overhead required per gigawatt of project capacity.
+          </p>
+          <div class="trend-meta">
+            <span class="trend-meta-item">Key Catalyst: <strong>Semi-submersible steel/concrete substructures</strong></span>
+            <span class="trend-meta-item">Capacity Factor: <strong>Upwards of 55% in deep waters</strong></span>
+          </div>
+        </div>
+      </article>
+    </main>
 
-        <!-- Footer -->
-        <footer>
-            <p>Source: Clean Energy Technology & Market Outlook • Consolidated Report</p>
-        </footer>
-    </div>
+    <section class="takeaways-section">
+      <h3>Executive Summary</h3>
+      <p>
+        The conversation has shifted from "can renewables match fossil capacity?" to solving real-time operational integration. The intersection of higher-efficiency tandem modules, non-lithium multi-hour storage, and deep-water floating offshore wind provides the engineering foundation for a high-penetration, resilient zero-carbon power grid.
+      </p>
+    </section>
+
+    <footer>
+      Energy Transition Intelligence Briefing &bull; Industry Insights & Metrics
+    </footer>
+  </div>
 </body>
 </html>
