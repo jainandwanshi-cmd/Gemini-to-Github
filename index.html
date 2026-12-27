@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Renewable Energy Outlook: 3 Defining Trends</title>
+  <title>Renewable Energy Outlook: 3 Major Trends</title>
   <style>
     :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
-      --text: #0f172a;
+      --text-main: #0f172a;
       --text-muted: #64748b;
-      --primary: #059669;
-      --primary-light: #ecfdf5;
-      --primary-border: #a7f3d0;
-      --accent-blue: #0284c7;
-      --accent-amber: #d97706;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-50: #ecfdf5;
+      --emerald-900: #064e3b;
       --border: #e2e8f0;
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
-      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.07);
-      --radius: 16px;
-      --radius-sm: 8px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+      --radius: 14px;
     }
 
     * {
@@ -33,10 +30,9 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--text-main);
       line-height: 1.6;
-      padding: 2.5rem 1rem;
-      -webkit-font-smoothing: antialiased;
+      padding: 32px 16px;
     }
 
     .container {
@@ -46,235 +42,174 @@
 
     /* Header */
     header {
-      margin-bottom: 3rem;
-      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
     }
 
-    .badge-report {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.85rem;
-      background: var(--primary-light);
-      border: 1px solid var(--primary-border);
-      color: var(--primary);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      text-transform: uppercase;
+    .badge {
+      display: inline-block;
+      background-color: var(--emerald-50);
+      color: var(--emerald-600);
+      font-size: 0.8rem;
+      font-weight: 700;
       letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 14px;
       border-radius: 9999px;
-      margin-bottom: 1rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(16, 185, 129, 0.2);
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: #0f172a;
-      margin-bottom: 0.75rem;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
     }
 
-    .subtitle {
-      font-size: 1.125rem;
+    .lead {
       color: var(--text-muted);
-      max-width: 640px;
-      margin: 0 auto 1.5rem auto;
+      font-size: 1.1rem;
+      max-width: 720px;
     }
 
-    .meta-bar {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-    }
-
-    .meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    /* Stat Banner */
-    .metric-grid {
+    /* Key Metrics Strip */
+    .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 3.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
     }
 
     .metric-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
     }
 
     .metric-value {
-      font-size: 1.875rem;
-      font-weight: 700;
-      color: var(--text);
-      display: block;
-      letter-spacing: -0.02em;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--emerald-600);
+      line-height: 1.1;
+      margin-bottom: 4px;
     }
 
     .metric-label {
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 0.25rem;
-      display: block;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
-    /* Trend Cards */
-    .trends-wrapper {
+    /* Trends Section */
+    .trends-grid {
       display: flex;
       flex-direction: column;
-      gap: 2rem;
+      gap: 24px;
     }
 
     .trend-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 2.25rem;
-      box-shadow: var(--shadow-sm);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
-      overflow: hidden;
     }
 
     .trend-card:hover {
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-lg);
       transform: translateY(-2px);
     }
 
-    .trend-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.25rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .trend-num {
-      flex-shrink: 0;
-      width: 44px;
-      height: 44px;
+    .trend-index {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--emerald-500);
+      opacity: 0.6;
+      line-height: 1;
+      text-align: center;
+      background: var(--surface-alt);
       border-radius: 12px;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.125rem;
+    }
+
+    .trend-content h2 {
+      font-size: 1.4rem;
       font-weight: 700;
-      background: var(--surface-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      color: var(--text-main);
     }
 
-    .trend-num.solar { background: #fef3c7; color: #b45309; border-color: #fde68a; }
-    .trend-num.storage { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
-    .trend-num.wind { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
-
-    .trend-title-group h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.25rem;
-      color: var(--text);
+    .trend-content p {
+      color: #475569;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
     }
 
-    .trend-tag {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .trend-card p {
-      color: #334155;
-      font-size: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .insights-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1rem;
-      background: var(--surface-alt);
-      border-radius: var(--radius-sm);
-      padding: 1.25rem;
-      border: 1px solid var(--border);
-    }
-
-    .insight-item {
+    .pill-group {
       display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .insight-title {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       color: var(--text-muted);
-    }
-
-    .insight-desc {
-      font-size: 0.9375rem;
-      font-weight: 500;
-      color: var(--text);
-    }
-
-    /* Key Takeaway Section */
-    .summary-card {
-      margin-top: 3.5rem;
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 2.5rem;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .summary-card h3 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-
-    .summary-card p {
-      font-size: 1.05rem;
-      color: #d1fae5;
-      max-width: 800px;
-      line-height: 1.65;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
     }
 
     /* Footer */
     footer {
-      margin-top: 4rem;
-      text-align: center;
-      font-size: 0.875rem;
-      color: var(--text-muted);
+      margin-top: 48px;
+      padding-top: 24px;
       border-top: 1px solid var(--border);
-      padding-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
+    /* Responsive */
     @media (max-width: 640px) {
       body {
-        padding: 1.5rem 1rem;
+        padding: 16px 12px;
       }
+
+      header {
+        padding: 24px 20px;
+      }
+
       .trend-card {
-        padding: 1.5rem;
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+        gap: 16px;
       }
-      .trend-header {
-        gap: 0.875rem;
-      }
-      .summary-card {
-        padding: 1.75rem;
+
+      .trend-index {
+        width: 48px;
+        height: 48px;
+        font-size: 1.4rem;
       }
     }
   </style>
@@ -282,139 +217,84 @@
 <body>
 
   <div class="container">
-    
-    <!-- Report Header -->
     <header>
-      <div class="badge-report">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-        </svg>
-        Energy Intelligence Report
-      </div>
-      <h1>Three Defining Trends in<br>Renewable Energy</h1>
-      <p class="subtitle">A strategic overview of technological leaps, deployment records, and infrastructure reshaping global power systems.</p>
-      
-      <div class="meta-bar">
-        <span class="meta-item">
-          <strong>Publication:</strong> Q2 Briefing
-        </span>
-        <span class="meta-item">•</span>
-        <span class="meta-item">
-          <strong>Scope:</strong> Global Transition Dynamics
-        </span>
-        <span class="meta-item">•</span>
-        <span class="meta-item">
-          <strong>Reading Time:</strong> 3 min
-        </span>
-      </div>
+      <span class="badge">Industry Insight Report</span>
+      <h1>3 Major Trends Reshaping Clean Energy</h1>
+      <p class="lead">
+        As the global energy transition accelerates, novel technologies and grid architectures are transforming how zero-carbon power is generated, stored, and managed.
+      </p>
     </header>
 
-    <!-- Top Impact Metrics -->
-    <section class="metric-grid" aria-label="Key Performance Indicators">
+    <!-- Highlights Strip -->
+    <section class="metrics">
       <div class="metric-card">
-        <span class="metric-value">510 GW</span>
-        <span class="metric-label">Added renewable capacity in the past year (+50% YoY jump)</span>
+        <div class="metric-value">+440 GW</div>
+        <div class="metric-label">Annual Added Capacity</div>
       </div>
       <div class="metric-card">
-        <span class="metric-value">33.9%</span>
-        <span class="metric-label">Perovskite-silicon tandem cell record lab efficiency</span>
+        <div class="metric-value">68%</div>
+        <div class="metric-label">Battery Cost Drop (10-Yr)</div>
       </div>
       <div class="metric-card">
-        <span class="metric-value">$1.8T</span>
-        <span class="metric-label">Global capital directed toward clean technology in 2023</span>
+        <div class="metric-value">$1.8T</div>
+        <div class="metric-label">Global Clean Investment</div>
       </div>
     </section>
 
-    <!-- Major Trends List -->
-    <main class="trends-wrapper">
-
+    <!-- 3 Trends -->
+    <main class="trends-grid">
       <!-- Trend 1 -->
       <article class="trend-card">
-        <div class="trend-header">
-          <div class="trend-num solar">01</div>
-          <div class="trend-title-group">
-            <span class="trend-tag">Solar Photovoltaics</span>
-            <h2>Perovskite Tandem Cells & Ultra-Scale Solar</h2>
-          </div>
-        </div>
-        <p>
-          Solar PV is no longer just incremental in its price reductions; it is experiencing a foundational materials breakthrough. Traditional silicon panels face a theoretical efficiency ceiling of roughly 29% (the Shockley-Queisser limit). By layering mineral perovskite crystals over standard silicon, dual-layer tandem cells absorb complementary slices of the solar spectrum, elevating commercial panel efficiencies past 30% while reducing land-use requirements.
-        </p>
-        <div class="insights-grid">
-          <div class="insight-item">
-            <span class="insight-title">Primary Driver</span>
-            <span class="insight-desc">Mass manufacturing scale in East Asia & EU research consortia</span>
-          </div>
-          <div class="insight-item">
-            <span class="insight-title">Strategic Impact</span>
-            <span class="insight-desc">Higher energy density per square meter for rooftop & agrivoltaic systems</span>
+        <div class="trend-index">01</div>
+        <div class="trend-content">
+          <h2>Next-Generation Long-Duration Energy Storage (LDES)</h2>
+          <p>
+            Lithium-ion batteries dominate short-duration peak balancing, but deep decarbonization demands multi-day storage. Breakthroughs in sodium-ion chemistry, iron-air systems, and advanced flow batteries are significantly reducing reliance on scarce raw materials while offering safe, multi-day discharge cycles to eliminate renewable intermittency.
+          </p>
+          <div class="pill-group">
+            <span class="pill">Sodium-Ion</span>
+            <span class="pill">Iron-Air Storage</span>
+            <span class="pill">Grid Resilience</span>
           </div>
         </div>
       </article>
 
       <!-- Trend 2 -->
       <article class="trend-card">
-        <div class="trend-header">
-          <div class="trend-num storage">02</div>
-          <div class="trend-title-group">
-            <span class="trend-tag">Storage & Reliability</span>
-            <h2>Multi-Day Long-Duration Energy Storage (LDES)</h2>
-          </div>
-        </div>
-        <p>
-          As wind and solar reach high grid-penetration milestones, four-hour lithium-ion batteries are proving insufficient for seasonal variability and multi-day low-generation periods ("dunkelflaute"). Capital is rapidly pivoting toward non-lithium chemistries: iron-air, sodium-ion, and advanced flow batteries that deliver 12 to 100+ hours of continuous discharge at a fraction of the degradation cost.
-        </p>
-        <div class="insights-grid">
-          <div class="insight-item">
-            <span class="insight-title">Emerging Chemistries</span>
-            <span class="insight-desc">Iron-air rust cycles, sodium-ion, and compressed air (CAES)</span>
-          </div>
-          <div class="insight-item">
-            <span class="insight-title">Strategic Impact</span>
-            <span class="insight-desc">Elimination of fossil peaker plants for grid baseload security</span>
+        <div class="trend-index">02</div>
+        <div class="trend-content">
+          <h2>Expansion of Deepwater Floating Offshore Wind</h2>
+          <p>
+            Traditional bottom-fixed offshore turbines are limited to coastal shallows. Floating foundation architectures are unlocking deeper waters with significantly stronger, steadier wind profiles. Paired with next-gen 15+ megawatt turbines, floating wind farms are transforming coastal industrial hubs into clean power engines.
+          </p>
+          <div class="pill-group">
+            <span class="pill">Floating Substructures</span>
+            <span class="pill">15MW+ Turbines</span>
+            <span class="pill">High Capacity Factors</span>
           </div>
         </div>
       </article>
 
       <!-- Trend 3 -->
       <article class="trend-card">
-        <div class="trend-header">
-          <div class="trend-num wind">03</div>
-          <div class="trend-title-group">
-            <span class="trend-tag">Generation Tech</span>
-            <h2>Floating Offshore Wind & Gigawatt-Scale Turbines</h2>
-          </div>
-        </div>
-        <p>
-          Eighty percent of global marine wind capacity sits above waters deeper than 60 meters, where seabed-fixed foundations are economically unfeasible. Floating substructure technologies—tethered semi-submersibles and spar buoys—now allow utilities to harness stronger, more predictable deepwater ocean winds. Coupled with massive 15MW to 18MW turbines, offshore installations are generating utility-scale output closer to coastal load centers.
-        </p>
-        <div class="insights-grid">
-          <div class="insight-item">
-            <span class="insight-title">Technological Enabler</span>
-            <span class="insight-desc">Dynamic mooring cables and modular semi-submersible hulls</span>
-          </div>
-          <div class="insight-item">
-            <span class="insight-title">Strategic Impact</span>
-            <span class="insight-desc">Unlocks Pacific rim, Mediterranean, and deep Atlantic coastlines</span>
+        <div class="trend-index">03</div>
+        <div class="trend-content">
+          <h2>AI-Driven Smart Grids & Virtual Power Plants (VPPs)</h2>
+          <p>
+            As millions of distributed assets—such as rooftop solar, electric vehicles, and home batteries—come online, bidirectional power balancing is essential. Machine-learning algorithms aggregate these decentralized resources into responsive Virtual Power Plants, predicting demand spikes and autonomously trading energy on wholesale markets in real time.
+          </p>
+          <div class="pill-group">
+            <span class="pill">Machine Learning</span>
+            <span class="pill">Virtual Power Plants</span>
+            <span class="pill">Bidirectional Charging</span>
           </div>
         </div>
       </article>
-
     </main>
 
-    <!-- Strategic Summary -->
-    <section class="summary-card">
-      <h3>Executive Takeaway: System-Level Convergence</h3>
-      <p>
-        The conversation has shifted from "can renewables power the grid?" to "how fast can grid architectures modernize?" The convergence of high-efficiency tandem solar, multi-day long-duration storage, and deepwater offshore wind creates a resilient, round-the-clock clean baseload that eliminates traditional intermittency excuses.
-      </p>
-    </section>
-
-    <!-- Footer -->
     <footer>
-      <p>&copy; 2025 Renewable Transition Analysis. Prepared for executive review.</p>
+      <p>Clean Energy Transition Briefing &bull; Designed for executive review &bull; Modern Outlook Edition</p>
     </footer>
-
   </div>
 
 </body>
